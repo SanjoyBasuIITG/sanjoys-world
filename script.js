@@ -2,7 +2,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const clockElement = document.getElementById('clock');
     const greetingElement = document.getElementById('greeting');
     
-    // Background layer IDs mapping to time slots
     const bgLayers = {
         midnight: document.getElementById('bg-midnight'),
         earlyMorning: document.getElementById('bg-early-morning'),
@@ -20,11 +19,11 @@ document.addEventListener('DOMContentLoaded', () => {
         const minutes = now.getMinutes();
         const seconds = now.getSeconds();
 
-        // Format time string HH:MM:SS
         const timeString = `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
-        clockElement.textContent = timeString;
+        if (clockElement) {
+            clockElement.textContent = timeString;
+        }
 
-        // Determine Time Slot and specific greeting
         let newSlot = '';
         let greetingText = '';
 
@@ -48,25 +47,22 @@ document.addEventListener('DOMContentLoaded', () => {
             greetingText = "Good night! Studying under the lamp 💡";
         }
 
-        // Update background if slot changed
         if (newSlot !== currentSlot) {
-            // Remove active class from all
             Object.values(bgLayers).forEach(layer => {
                 if (layer) layer.classList.remove('active');
             });
             
-            // Add active class to new slot
             if (bgLayers[newSlot]) {
                 bgLayers[newSlot].classList.add('active');
             }
             
-            // Update greeting
-            greetingElement.textContent = greetingText;
+            if (greetingElement) {
+                greetingElement.textContent = greetingText;
+            }
             currentSlot = newSlot;
         }
     }
 
-    // Initialize immediately, then run every second
     updateTimeAndBackground();
     setInterval(updateTimeAndBackground, 1000);
 });
