@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sanjoy's World</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="background-container" class="bg-container">
+        <!-- Background image layers for smooth cross-fading -->
+        <div id="bg-midnight" class="bg-layer" style="background-image: url('assets/midnight_bg.jpg');"></div>
+        <div id="bg-early-morning" class="bg-layer" style="background-image: url('assets/early_morning_bg.jpg');"></div>
+        <div id="bg-morning" class="bg-layer" style="background-image: url('assets/morning_bg.jpg');"></div>
+        <div id="bg-afternoon" class="bg-layer" style="background-image: url('assets/afternoon_bg.jpg');"></div>
+        <div id="bg-evening" class="bg-layer" style="background-image: url('assets/evening_bg.jpg');"></div>
+        <div id="bg-night" class="bg-layer" style="background-image: url('assets/night_bg.jpg');"></div>
+        <div class="overlay"></div>
+    </div>
+
+    <main class="content-wrapper">
+        <header>
+            <h1 class="main-title">Sanjoy's World</h1>
+            <p id="greeting" class="greeting-text">Welcome to my space</p>
+            <div id="clock" class="clock">00:00:00</div>
+        </header>
+
+        <section class="player-section">
+            <div class="player-container">
+                <iframe style="border-radius:16px" 
+                        src="https://open.spotify.com/embed/playlist/0tUw74JbQnfjO2Zqa3iVHm?utm_source=generator&theme=0" 
+                        width="100%" 
+                        height="352" 
+                        frameBorder="0" 
+                        allowfullscreen="" 
+                        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
+                        loading="lazy">
+                </iframe>
+            </div>
+        </section>
+
+        <footer>
+            <p>Designed for Sanjoy's Hostel Life</p>
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
