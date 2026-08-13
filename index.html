@@ -6,8 +6,10 @@
     <title>Sanjoy's World</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <!-- YouTube IFrame Player API -->
+    <script src="https://www.youtube.com/iframe_api"></script>
 </head>
 <body>
     <div id="background-container" class="bg-container">
@@ -18,6 +20,21 @@
         <div id="bg-afternoon" class="bg-layer" style="background-image: url('assets/afternoon_bg.jpg');"></div>
         <div id="bg-evening" class="bg-layer" style="background-image: url('assets/evening_bg.jpg');"></div>
         <div id="bg-night" class="bg-layer" style="background-image: url('assets/night_bg.jpg');"></div>
+
+        <!-- Live Animated Overlays (Bringing the picture to life!) -->
+        <div class="live-elements-layer">
+            <!-- Cat Sleeping Tummy Breathing Animation -->
+            <div class="live-cat-breathing"></div>
+            <!-- Boy Writing Hand Movement Light Accent -->
+            <div class="live-boy-writing"></div>
+            <!-- Desk Lamp Soft Warm Glow Flicker -->
+            <div class="live-lamp-glow"></div>
+            <!-- Floating Ambient Sunbeams / Dust Motes -->
+            <div class="live-particles">
+                <span class="p1"></span><span class="p2"></span><span class="p3"></span><span class="p4"></span>
+            </div>
+        </div>
+
         <div class="overlay"></div>
     </div>
 
@@ -28,17 +45,65 @@
             <div id="clock" class="clock">00:00:00</div>
         </header>
 
+        <!-- Custom Built-in Web Audio Player -->
         <section class="player-section">
             <div class="player-container">
-                <iframe style="border-radius:16px" 
-                        src="https://open.spotify.com/embed/playlist/0tUw74JbQnfjO2Zqa3iVHm?utm_source=generator&theme=0" 
-                        width="100%" 
-                        height="352" 
-                        frameBorder="0" 
-                        allowfullscreen="" 
-                        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
-                        loading="lazy">
-                </iframe>
+                <!-- Now Playing Top Card -->
+                <div class="now-playing-card">
+                    <div class="cover-wrapper">
+                        <img id="player-cover" src="https://img.youtube.com/vi/GWNrPJyRTcA/hqdefault.jpg" alt="Song Cover" class="player-cover">
+                        <div id="playing-wave" class="playing-wave">
+                            <span></span><span></span><span></span>
+                        </div>
+                    </div>
+                    <div class="track-details">
+                        <h2 id="player-title" class="player-title">Chuttamalle</h2>
+                        <p id="player-artist" class="player-artist">Shilpa Rao, Anirudh Ravichander</p>
+                    </div>
+                </div>
+
+                <!-- Hidden YouTube Player Frame -->
+                <div id="youtube-player" style="display:none;"></div>
+
+                <!-- Progress Bar -->
+                <div class="progress-container">
+                    <span id="current-time">0:00</span>
+                    <input type="range" id="progress-bar" class="progress-bar" value="0" min="0" max="100">
+                    <span id="total-duration">0:00</span>
+                </div>
+
+                <!-- Main Player Controls -->
+                <div class="controls-row">
+                    <button id="btn-prev" class="ctrl-btn" title="Previous Track">
+                        <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+                    </button>
+                    <button id="btn-play" class="ctrl-btn play-btn" title="Play/Pause">
+                        <svg id="icon-play" viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                        <svg id="icon-pause" viewBox="0 0 24 24" width="28" height="28" fill="currentColor" style="display:none;"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+                    </button>
+                    <button id="btn-next" class="ctrl-btn" title="Next Track">
+                        <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+                    </button>
+                    
+                    <div class="volume-container">
+                        <button id="btn-mute" class="ctrl-btn sm-btn" title="Mute/Unmute">
+                            <svg id="icon-vol" viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
+                        </button>
+                        <input type="range" id="volume-slider" class="volume-slider" min="0" max="100" value="80">
+                    </div>
+                </div>
+
+                <!-- Playlist Queue Header -->
+                <div class="playlist-header">
+                    <h3>Playlist Queue (<span id="playlist-count">34</span> tracks)</h3>
+                </div>
+
+                <!-- Scrollable Playlist Track Queue -->
+                <div id="playlist-drawer" class="playlist-drawer">
+                    <ul id="playlist-ul" class="playlist-ul">
+                        <!-- Dynamically populated via script.js -->
+                    </ul>
+                </div>
             </div>
         </section>
 
