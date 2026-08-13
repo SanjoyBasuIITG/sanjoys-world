@@ -13,7 +13,7 @@
 </head>
 <body>
     <div id="background-container" class="bg-container">
-        <!-- Background image layers for smooth cross-fading -->
+        <!-- 6 DISTINCT Time-of-Day Background Layers (Distinct Scenes) -->
         <div id="bg-midnight" class="bg-layer" style="background-image: url('assets/midnight_bg.jpg');"></div>
         <div id="bg-early-morning" class="bg-layer" style="background-image: url('assets/early_morning_bg.jpg');"></div>
         <div id="bg-morning" class="bg-layer" style="background-image: url('assets/morning_bg.jpg');"></div>
@@ -21,17 +21,24 @@
         <div id="bg-evening" class="bg-layer" style="background-image: url('assets/evening_bg.jpg');"></div>
         <div id="bg-night" class="bg-layer" style="background-image: url('assets/night_bg.jpg');"></div>
 
-        <!-- Live Animated Overlays (Bringing the picture to life!) -->
-        <div class="live-elements-layer">
-            <!-- Cat Sleeping Tummy Breathing Animation -->
-            <div class="live-cat-breathing"></div>
-            <!-- Boy Writing Hand Movement Light Accent -->
-            <div class="live-boy-writing"></div>
-            <!-- Desk Lamp Soft Warm Glow Flicker -->
-            <div class="live-lamp-glow"></div>
-            <!-- Floating Ambient Sunbeams / Dust Motes -->
-            <div class="live-particles">
-                <span class="p1"></span><span class="p2"></span><span class="p3"></span><span class="p4"></span>
+        <!-- LIVE ANIMATED PHOTO OVERLAYS (Making the pictures literally live!) -->
+        <div id="live-animations-root" class="live-animations-layer">
+            <!-- 1. Live Sleeping Cat Tummy Breathing Animation -->
+            <div id="live-cat-breath" class="live-element live-cat-breath"></div>
+            
+            <!-- 2. Live Boy Writing / Typing Hand Motion Animation -->
+            <div id="live-boy-action" class="live-element live-boy-action"></div>
+            
+            <!-- 3. Live Desk Lamp Warm Light Cone Flicker -->
+            <div id="live-lamp-beam" class="live-element live-lamp-beam"></div>
+            
+            <!-- 4. Live Balcony Breeze & Tree Swaying -->
+            <div id="live-balcony-breeze" class="live-element live-balcony-breeze"></div>
+            
+            <!-- 5. Live Twinkling Stars & Floating Sunbeams -->
+            <div id="live-sky-particles" class="live-element live-sky-particles">
+                <span class="star s1"></span><span class="star s2"></span><span class="star s3"></span>
+                <span class="star s4"></span><span class="star s5"></span><span class="star s6"></span>
             </div>
         </div>
 

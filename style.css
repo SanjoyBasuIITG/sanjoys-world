@@ -1,6 +1,6 @@
 :root {
     --primary-color: rgba(255, 255, 255, 0.98);
-    --bg-overlay: rgba(0, 0, 0, 0.15); /* Soft crisp overlay - zero blur! */
+    --bg-overlay: rgba(0, 0, 0, 0.12); /* 100% Crisp focus - zero blur! */
     --glass-bg: rgba(255, 255, 255, 0.14);
     --glass-border: rgba(255, 255, 255, 0.25);
     --accent-color: #ff7b00;
@@ -60,13 +60,13 @@ body, html {
     left: 0;
     width: 100%;
     height: 100%;
-    background: linear-gradient(180deg, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.05) 50%, rgba(0,0,0,0.3) 100%);
+    background: linear-gradient(180deg, rgba(0,0,0,0.18) 0%, rgba(0,0,0,0.05) 50%, rgba(0,0,0,0.25) 100%);
     z-index: 4;
     pointer-events: none;
 }
 
-/* LIVE ANIMATED OVERLAYS (Bringing the picture to life!) */
-.live-elements-layer {
+/* LIVE ANIMATED PHOTO OVERLAYS (Making the picture literally live!) */
+.live-animations-layer {
     position: absolute;
     top: 0;
     left: 0;
@@ -76,84 +76,102 @@ body, html {
     pointer-events: none;
 }
 
-/* 1. Cat Sleeping Tummy Breathing Animation */
-.live-cat-breathing {
+/* 1. Live Sleeping Cat Tummy Breathing Animation */
+.live-cat-breath {
     position: absolute;
     bottom: 8%;
-    left: 42%;
-    width: 110px;
-    height: 60px;
-    background: radial-gradient(ellipse at center, rgba(255, 180, 120, 0.3) 0%, rgba(255, 140, 60, 0) 70%);
+    left: 56%;
+    width: 120px;
+    height: 65px;
+    background: radial-gradient(ellipse at center, rgba(255, 175, 100, 0.4) 0%, rgba(255, 130, 40, 0) 70%);
     border-radius: 50%;
     transform-origin: bottom center;
-    animation: catTummyBreathing 3.5s infinite ease-in-out;
+    animation: liveCatBreathing 3.2s infinite ease-in-out;
 }
 
-@keyframes catTummyBreathing {
-    0% { transform: scale(1, 1); opacity: 0.2; }
-    50% { transform: scale(1.12, 1.22); opacity: 0.6; }
-    100% { transform: scale(1, 1); opacity: 0.2; }
+@keyframes liveCatBreathing {
+    0% { transform: scale(1, 1); opacity: 0.25; }
+    50% { transform: scale(1.15, 1.25); opacity: 0.65; }
+    100% { transform: scale(1, 1); opacity: 0.25; }
 }
 
-/* 2. Boy Writing Hand Movement Light Accent */
-.live-boy-writing {
+/* 2. Live Boy Writing / Typing Hand Motion Animation */
+.live-boy-action {
     position: absolute;
-    bottom: 34%;
+    bottom: 33%;
     left: 21%;
-    width: 45px;
-    height: 45px;
-    background: radial-gradient(circle, rgba(255, 240, 180, 0.4) 0%, rgba(255, 200, 100, 0) 75%);
+    width: 50px;
+    height: 50px;
+    background: radial-gradient(circle, rgba(255, 235, 160, 0.45) 0%, rgba(255, 180, 80, 0) 75%);
     border-radius: 50%;
-    animation: boyWritingMotion 1.8s infinite ease-in-out;
+    animation: liveBoyWriting 1.6s infinite ease-in-out;
 }
 
-@keyframes boyWritingMotion {
+@keyframes liveBoyWriting {
     0% { transform: translate(0, 0) scale(1); opacity: 0.3; }
-    25% { transform: translate(4px, 2px) scale(1.15); opacity: 0.7; }
-    50% { transform: translate(2px, -3px) scale(0.9); opacity: 0.4; }
-    75% { transform: translate(6px, 1px) scale(1.1); opacity: 0.6; }
+    25% { transform: translate(5px, 2px) scale(1.2); opacity: 0.75; }
+    50% { transform: translate(2px, -3px) scale(0.95); opacity: 0.4; }
+    75% { transform: translate(7px, 1px) scale(1.15); opacity: 0.65; }
     100% { transform: translate(0, 0) scale(1); opacity: 0.3; }
 }
 
-/* 3. Desk Lamp Warm Ambient Flicker */
-.live-lamp-glow {
+/* 3. Live Desk Lamp Warm Ambient Light Ray Flicker */
+.live-lamp-beam {
     position: absolute;
-    bottom: 42%;
-    left: 7%;
-    width: 160px;
-    height: 160px;
-    background: radial-gradient(circle, rgba(255, 190, 90, 0.35) 0%, rgba(255, 140, 40, 0) 70%);
+    bottom: 40%;
+    left: 6%;
+    width: 180px;
+    height: 180px;
+    background: radial-gradient(circle, rgba(255, 195, 95, 0.4) 0%, rgba(255, 145, 45, 0) 70%);
     border-radius: 50%;
-    animation: lampWarmFlicker 4s infinite ease-in-out;
+    animation: liveLampPulse 4s infinite ease-in-out;
 }
 
-@keyframes lampWarmFlicker {
+@keyframes liveLampPulse {
     0% { opacity: 0.5; transform: scale(1); }
     50% { opacity: 0.85; transform: scale(1.08); }
     100% { opacity: 0.5; transform: scale(1); }
 }
 
-/* 4. Floating Dust Motes & Sunbeams */
-.live-particles span {
+/* 4. Live Balcony Breeze Swaying */
+.live-balcony-breeze {
+    position: absolute;
+    top: 15%;
+    left: 30%;
+    width: 40%;
+    height: 60%;
+    background: linear-gradient(90deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0.08) 50%, rgba(255,255,255,0) 100%);
+    animation: liveBreezeSway 6s infinite ease-in-out;
+}
+
+@keyframes liveBreezeSway {
+    0% { transform: skewX(0deg); opacity: 0.2; }
+    50% { transform: skewX(1.5deg); opacity: 0.5; }
+    100% { transform: skewX(0deg); opacity: 0.2; }
+}
+
+/* 5. Live Twinkling Stars & Floating Particles */
+.live-sky-particles .star {
     position: absolute;
     width: 4px;
     height: 4px;
-    background: rgba(255, 255, 255, 0.7);
+    background: rgba(255, 255, 255, 0.85);
     border-radius: 50%;
-    box-shadow: 0 0 8px rgba(255, 255, 255, 0.9);
-    animation: particleFloat 7s infinite linear;
+    box-shadow: 0 0 8px rgba(255, 255, 255, 1);
+    animation: liveStarFlicker 3s infinite ease-in-out;
 }
 
-.live-particles .p1 { top: 30%; left: 48%; animation-delay: 0s; }
-.live-particles .p2 { top: 50%; left: 55%; animation-delay: 2s; }
-.live-particles .p3 { top: 25%; left: 35%; animation-delay: 4s; }
-.live-particles .p4 { top: 60%; left: 25%; animation-delay: 1s; }
+.live-sky-particles .s1 { top: 22%; left: 42%; animation-delay: 0s; }
+.live-sky-particles .s2 { top: 15%; left: 48%; animation-delay: 1s; }
+.live-sky-particles .s3 { top: 28%; left: 53%; animation-delay: 2s; }
+.live-sky-particles .s4 { top: 18%; left: 38%; animation-delay: 1.5s; }
+.live-sky-particles .s5 { top: 32%; left: 46%; animation-delay: 0.5s; }
+.live-sky-particles .s6 { top: 12%; left: 52%; animation-delay: 2.5s; }
 
-@keyframes particleFloat {
-    0% { transform: translateY(0) translateX(0); opacity: 0; }
-    30% { opacity: 0.8; }
-    70% { opacity: 0.8; }
-    100% { transform: translateY(-60px) translateX(20px); opacity: 0; }
+@keyframes liveStarFlicker {
+    0% { opacity: 0.2; transform: scale(0.8); }
+    50% { opacity: 1; transform: scale(1.4); }
+    100% { opacity: 0.2; transform: scale(0.8); }
 }
 
 /* Main Content Wrapper */
